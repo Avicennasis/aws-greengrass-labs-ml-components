@@ -192,7 +192,7 @@ def predict(image_data):
 
         return PAYLOAD["inference-results"]
     except Exception as e:
-        config_utils.logger.error("Exception occured during prediction: {}".format(e))
+        config_utils.logger.error("Exception occurred during prediction: {}".format(e))
 
 
 def predict_from_image(image):
@@ -249,7 +249,7 @@ def load_image(image_path):
     :param image_path: path of the image on the device.
     :return: a numpy array of shape (1, input_shape_x, input_shape_y, no_of_channels)
     """
-    # Case insenstive check of the image type.
+    # Case insensitive check of the image type.
     img_lower = image_path.lower()
     if (
         img_lower.endswith(

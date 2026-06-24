@@ -49,7 +49,7 @@ class IPCUtils:
         Ipc client creates a request and activates the operation to publish messages to the IoT core
         with a qos type over a topic.
 
-        :param PAYLOAD: An dictionary object with inference results.
+        :param PAYLOAD: A dictionary object with inference results.
         """
         try:
             request = PublishToIoTCoreRequest(
@@ -62,7 +62,7 @@ class IPCUtils:
             config_utils.logger.info("Publishing results to the IoT core...")
             operation.get_response().result(config_utils.TIMEOUT)
         except Exception as e:
-            config_utils.logger.error("Exception occured during publish: {}".format(e))
+            config_utils.logger.error("Exception occurred during publish: {}".format(e))
 
     def get_configuration(self):
         r"""
@@ -79,7 +79,7 @@ class IPCUtils:
             return result.value
         except Exception as e:
             config_utils.logger.error(
-                "Exception occured during fetching the configuration: {}".format(e)
+                "Exception occurred during fetching the configuration: {}".format(e)
             )
             exit(1)
 
@@ -96,15 +96,15 @@ class IPCUtils:
             subscribe_operation.get_response().result(config_utils.TIMEOUT)
         except Exception as e:
             config_utils.logger.error(
-                "Exception occured during fetching the configuration updates: {}".format(e)
+                "Exception occurred during fetching the configuration updates: {}".format(e)
             )
             exit(1)
 
 
 class ConfigUpdateHandler(client.SubscribeToConfigurationUpdateStreamHandler):
     r"""
-    Custom handle of the subscribed configuration events(steam,error and close).
-    Due to the SDK limitation, another request from within this callback cannot to be sent.
+    Custom handle of the subscribed configuration events(stream,error and close).
+    Due to the SDK limitation, another request from within this callback cannot be sent.
     Here, it just logs the event details, updates the updated_config to true.
     """
 
@@ -126,6 +126,6 @@ try:
     config_utils.logger.info("Created IPC client...")
 except Exception as e:
     config_utils.logger.error(
-        "Exception occured during the creation of an IPC client: {}".format(e)
+        "Exception occurred during the creation of an IPC client: {}".format(e)
     )
     exit(1)

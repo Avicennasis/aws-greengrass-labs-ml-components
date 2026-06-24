@@ -90,7 +90,7 @@ def run_inference(new_config, config_changed):
     config_utils.SCHEDULED_THREAD.start()
 
 
-# Get intial configuration from the recipe and run inference for the first time.
+# Get initial configuration from the recipe and run inference for the first time.
 set_configuration(ipc_utils.IPCUtils().get_configuration())
 
 # Subscribe to the subsequent configuration changes

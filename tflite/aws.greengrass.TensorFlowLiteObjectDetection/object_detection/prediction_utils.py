@@ -30,7 +30,7 @@ try:
     input_details = interpreter.get_input_details()
     output_details = interpreter.get_output_details()
 except Exception as e:
-    config_utils.logger.info("Exception occured during the allocation of tensors: {}".format(e))
+    config_utils.logger.info("Exception occurred during the allocation of tensors: {}".format(e))
     exit(1)
 
 
@@ -76,7 +76,7 @@ def load_image(image_path):
     :param image_path: path of the image on the device.
     :return: a numpy array of shape (1, input_shape_x, input_shape_y, no_of_channels)
     """
-    # Case insenstive check of the image type.
+    # Case insensitive check of the image type.
     img_lower = image_path.lower()
     if (
         img_lower.endswith(
@@ -123,7 +123,7 @@ def predict_from_image(image):
 
 def enable_camera():
     r"""
-    Checks of the supported device types and access the camera accordingly.
+    Checks for the supported device types and access the camera accordingly.
     """
     if platform.machine() == "armv7l":  # RaspBerry Pi
         import picamera
@@ -185,7 +185,7 @@ def predict(image_data):
 
         return PAYLOAD["inference-results"]
     except Exception as e:
-        config_utils.logger.error("Exception occured during prediction: {}".format(e))
+        config_utils.logger.error("Exception occurred during prediction: {}".format(e))
 
 
 def draw_bounding_boxes(original_image, inference_results):

@@ -29,7 +29,7 @@ try:
     input_details = interpreter.get_input_details()
     output_details = interpreter.get_output_details()
 except Exception as e:
-    config_utils.logger.info("Exception occured during the allocation of tensors: {}".format(e))
+    config_utils.logger.info("Exception occurred during the allocation of tensors: {}".format(e))
     exit(1)
 
 
@@ -75,7 +75,7 @@ def load_image(image_path):
     :param image_path: path of the image on the device.
     :return: a numpy array of shape (1, input_shape_x, input_shape_y, no_of_channels)
     """
-    # Case insenstive check of the image type.
+    # Case insensitive check of the image type.
     img_lower = image_path.lower()
     if (
         img_lower.endswith(
@@ -121,7 +121,7 @@ def predict_from_image(image):
 
 def enable_camera():
     r"""
-    Checks of the supported device types and access the camera accordingly.
+    Checks for the supported device types and access the camera accordingly.
     """
     if platform.machine() == "armv7l":  # RaspBerry Pi
         import picamera
@@ -160,7 +160,7 @@ def predict(image_data):
         interpreter.invoke()
         model_output = interpreter.get_tensor(output_details[0]["index"])
         # Obtained scores range from 0 to 255 as quantized model is used in the sample.
-        # Divide it with 255 to get probabilties that range from 0 to 1.
+        # Divide it with 255 to get probabilities that range from 0 to 1.
         probabilities = model_output[0] / config_utils.SCORE_CONVERTER
         sort_classes_by_probability = np.argsort(probabilities)[::-1]
         for i in sort_classes_by_probability[: config_utils.MAX_NO_OF_RESULTS]:
@@ -173,4 +173,4 @@ def predict(image_data):
         else:
             config_utils.logger.info("No topic set to publish the inference results to the cloud.")
     except Exception as e:
-        config_utils.logger.error("Exception occured during prediction: {}".format(e))
+        config_utils.logger.error("Exception occurred during prediction: {}".format(e))
